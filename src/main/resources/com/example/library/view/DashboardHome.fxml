@@ -34,5 +34,10 @@
             <Label text="SEMUA RIWAYAT" styleClass="stat-label" />
         </VBox>
 
+        <VBox styleClass="stat-card" HBox.hgrow="ALWAYS">
+            <Label fx:id="lblTotalFine" text="Rp0" styleClass="stat-value" style="-fx-text-fill: #ef4444;" />
+            <Label text="TOTAL DENDA" styleClass="stat-label" />
+        </VBox>
+
     </HBox>
 </VBox>

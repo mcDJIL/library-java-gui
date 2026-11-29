@@ -11,18 +11,38 @@ public class DataStore {
     public static ObservableList<Transaction> activeTransactions = FXCollections.observableArrayList();
 
     static {
-        // Data Dummy
+        // Data dummy dengan berbagai subclass Book
         books.addAll(
-                new Book("B001", "Pemrograman Java Canggih", 5),
-                new Book("B002", "Algoritma & Struktur Data", 2),
-                new Book("B003", "Desain UI/UX dengan Figma", 1),
-                new Book("B004", "Machine Learning Python", 3)
+                new Novel("B001", "Laskar Pelangi", 1, "Andrea Hirata"),
+                new Textbook("B002", "Struktur Data & Algoritma", 3, "Informatika"),
+                new Magazine("B003", "Tempo", 2, "Edisi 42"),
+                new Textbook("B004", "Basis Data Lanjut", 0, "Informatika"),
+                new Novel("B005", "Bumi Manusia", 5, "Pramoedya Ananta Toer")
         );
 
+        // Data dummy dengan berbagai subclass Member
         members.addAll(
-                new Member("M001", "Moch Djauharil Ilmi"),
-                new Member("M002", "Mas Kiki"),
-                new Member("M003", "Budi Santoso")
+                new Member("M001", "Dio"),
+                new Student("M002", "Areal", "3124600001"),
+                new Lecturer("M003", "Dosen Lulu", "0012345601")
         );
+    }
+
+    /**
+     * Membuat ID buku baru berurutan.
+     *
+     * @return ID buku berikutnya
+     */
+    public static String nextBookId() {
+        return "B" + String.format("%03d", books.size() + 1);
+    }
+
+    /**
+     * Membuat ID anggota baru berurutan.
+     *
+     * @return ID anggota berikutnya
+     */
+    public static String nextMemberId() {
+        return "M" + String.format("%03d", members.size() + 1);
     }
 }

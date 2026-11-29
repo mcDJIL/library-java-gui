@@ -5,13 +5,23 @@
 <VBox spacing="20.0" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.library.controller.HistoryController">
     <Label text="Riwayat Transaksi" styleClass="page-title" />
 
+    <HBox spacing="15.0" styleClass="card" alignment="CENTER_LEFT">
+        <TextField fx:id="txtSearch" promptText="Cari riwayat (ID transaksi, nama, judul buku, status...)" styleClass="combo-box" HBox.hgrow="ALWAYS" />
+        <Label fx:id="lblTotalFine" text="Total denda terkumpul: Rp0"
+               style="-fx-text-fill: #ef4444; -fx-font-weight: 700;" />
+    </HBox>
+
     <VBox styleClass="card" VBox.vgrow="ALWAYS">
         <TableView fx:id="historyTable" VBox.vgrow="ALWAYS" styleClass="modern-table">
             <columns>
-                <TableColumn fx:id="colTrxId" prefWidth="120.0" text="ID TRANSAKSI" />
-                <TableColumn fx:id="colMember" prefWidth="200.0" text="NAMA PEMINJAM" />
-                <TableColumn fx:id="colBook" prefWidth="250.0" text="JUDUL BUKU" />
-                <TableColumn fx:id="colStatus" prefWidth="120.0" text="STATUS" />
+                <TableColumn fx:id="colTrxId" prefWidth="100.0" text="ID" />
+                <TableColumn fx:id="colMember" prefWidth="170.0" text="PEMINJAM" />
+                <TableColumn fx:id="colBook" prefWidth="180.0" text="JUDUL BUKU" />
+                <TableColumn fx:id="colBorrowedDate" prefWidth="110.0" text="PINJAM" />
+                <TableColumn fx:id="colDueDate" prefWidth="110.0" text="JATUH TEMPO" />
+                <TableColumn fx:id="colReturnedDate" prefWidth="110.0" text="KEMBALI" />
+                <TableColumn fx:id="colStatus" prefWidth="130.0" text="STATUS" />
+                <TableColumn fx:id="colFee" prefWidth="100.0" text="DENDA" />
             </columns>
             <columnResizePolicy><TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/></columnResizePolicy>
         </TableView>

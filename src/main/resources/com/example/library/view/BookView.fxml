@@ -6,7 +6,14 @@
     <Label text="Katalog Buku" styleClass="page-title" />
 
     <HBox spacing="15.0" styleClass="card" alignment="CENTER_LEFT">
+        <TextField fx:id="txtSearch" promptText="Cari buku (judul, penulis, kategori, bidang, edisi...)" styleClass="combo-box" HBox.hgrow="ALWAYS" />
+        <ComboBox fx:id="cmbFilter" prefWidth="170.0" styleClass="combo-box" />
+    </HBox>
+
+    <HBox spacing="15.0" styleClass="card" alignment="CENTER_LEFT">
+        <ComboBox fx:id="cmbCategory" prefWidth="140.0" styleClass="combo-box" />
         <TextField fx:id="txtTitle" promptText="Judul Buku Baru" styleClass="combo-box" HBox.hgrow="ALWAYS" />
+        <TextField fx:id="txtDetail" promptText="Penulis / Bidang / Edisi" prefWidth="220.0" styleClass="combo-box" />
         <TextField fx:id="txtStock" promptText="Jumlah Stok" prefWidth="120.0" styleClass="combo-box" />
         <Button mnemonicParsing="false" onAction="#handleAddBook" styleClass="action-btn, btn-success" text="+ Tambah Buku" />
     </HBox>
@@ -14,9 +21,14 @@
     <VBox styleClass="card" VBox.vgrow="ALWAYS">
         <TableView fx:id="bookTable" VBox.vgrow="ALWAYS" styleClass="modern-table">
             <columns>
-                <TableColumn fx:id="colId" prefWidth="100.0" text="ID BUKU" />
-                <TableColumn fx:id="colTitle" prefWidth="400.0" text="JUDUL BUKU" />
-                <TableColumn fx:id="colStock" prefWidth="100.0" text="SISA STOK" />
+                <TableColumn fx:id="colId" prefWidth="70.0" text="ID BUKU" />
+                <TableColumn fx:id="colTitle" prefWidth="230.0" text="JUDUL BUKU" />
+                <TableColumn fx:id="colCategory" prefWidth="110.0" text="KATEGORI" />
+                <TableColumn fx:id="colDetail" prefWidth="170.0" text="DETAIL" />
+                <TableColumn fx:id="colLoan" prefWidth="120.0" text="MASA PINJAM" />
+                <TableColumn fx:id="colFee" prefWidth="120.0" text="DENDA/HARI" />
+                <TableColumn fx:id="colRenew" prefWidth="140.0" text="PERPANJANGAN" />
+                <TableColumn fx:id="colStock" prefWidth="80.0" text="STOK" />
             </columns>
             <columnResizePolicy><TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/></columnResizePolicy>
         </TableView>

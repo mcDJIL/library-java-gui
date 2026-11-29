@@ -71,6 +71,8 @@
 .btn-success:hover { -fx-background-color: #059669; }
 .btn-danger { -fx-background-color: #ef4444; }
 .btn-danger:hover { -fx-background-color: #dc2626; }
+.btn-warning { -fx-background-color: #f59e0b; }
+.btn-warning:hover { -fx-background-color: #d97706; }
 
 /* --- MODERN TABLE --- */
 .modern-table {

@@ -19,4 +19,5 @@ module com.example.library {
 
     exports com.example.library.controller;
     exports com.example.library.model;
+    exports com.example.library.interfaces;
 }
